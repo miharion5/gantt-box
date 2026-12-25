@@ -1,0 +1,13 @@
+{
+  "name": "gantt-box",
+  "productName": "Gantt Box",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gantt Box: web task planner and Gantt chart",
+  "scripts": {
+    "start": "cd web && node server.cjs",
+    "web": "cd web && node server.cjs",
+    "smoke": "cd web && node scripts/smoke-server.cjs",
+    "desktop": "cd web && npm start"
+  }
+}

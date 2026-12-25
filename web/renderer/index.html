@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'">
+  <title>Gantt Box — tasks and Gantt chart</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="favicon.ico" sizes="16x16 24x32 48x48">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="topbar">
+    <span id="brand">
+      <img class="logo" src="favicon.svg" alt="" width="20" height="20"> Gantt Box
+    </span>
+    <div id="controls">
+      <button id="prev" title="Back">‹</button>
+      <span id="range-label"></span>
+      <button id="next" title="Forward">›</button>
+      <button id="today" class="accent">Today</button>
+      <div id="views">
+        <button data-view="day" class="active">Day</button>
+        <button data-view="week">Week</button>
+        <button data-view="month">Month</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <aside id="left-pane">
+      <div class="left-head">
+        <select id="project-select" class="project-select" title="Project"></select>
+        <button id="project-add" class="project-action" title="New project">＋</button>
+        <button id="project-rename" class="project-action" title="Rename project">✎</button>
+        <button id="project-delete" class="project-action" title="Delete project">🗑</button>
+      </div>
+      <div id="left-clip"><div id="left-rows"></div></div>
+      <div class="left-actions">
+        <button id="add-task">＋ New task</button>
+      </div>
+    </aside>
+    <div id="splitter" title="Drag to resize the list; double-click to fit it to name widths again"></div>
+    <section id="right-pane">
+      <div id="right-content">
+        <div id="right-header"></div>
+        <div id="grid-layer"></div>
+        <div id="bars-layer"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="task-menu" hidden></div>
+  <div id="dialog" class="dialog-backdrop" hidden>
+    <div id="dialog-box" class="dialog-box">
+      <div id="dialog-message"></div>
+      <input id="dialog-input" hidden autocomplete="off">
+      <div id="dialog-actions" class="dialog-actions">
+        <button id="dialog-cancel">Cancel</button>
+        <button id="dialog-ok">OK</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast"></div>
+  <script src="bridge.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
